@@ -1,0 +1,11 @@
+*
+!.gitignore
+!docs/
+!docs/index.html
+!docs/.nojekyll
+!docs/t/
+!docs/t/*.bin
+!docs/p/
+!docs/p/*.bin
+!originals/
+!originals/*.bin
