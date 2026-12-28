@@ -340,6 +340,64 @@ nav button[aria-pressed=true]{border-color:#acb399}
  .vbottom .format{min-height:48px;min-width:170px;font-size:1.05rem}
  .vtop .circle{height:46px;width:50px}
 }
+nav button:not([data-tab="fav"]) .icon{display:none}
+@media(max-width:640px), (pointer:coarse) and (orientation:landscape) and (max-width:980px) and (max-height:540px){
+ .tools{gap:14px;padding-block:16px 20px}
+ nav{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%}
+ nav button{
+  min-height:72px;padding:12px clamp(14px,5vw,25px);gap:14px;justify-content:flex-start;
+  font-size:1.375rem;line-height:1.2;text-align:left;border-radius:20px;
+  color:#303928;background:#f2f2eb;border-color:#cdd0c2
+ }
+ nav button small{
+  display:grid;place-items:center;min-width:3em;min-height:2em;padding:3px 8px;
+  margin-left:auto;border-radius:30px;font-size:1.125rem;font-weight:600;
+  color:#46523d;background:#e1e5d8;font-variant-numeric:tabular-nums
+ }
+ nav button small:empty{display:none}
+ nav button:not([data-tab="fav"]) .icon,nav button[data-tab="fav"] .icon{display:block;width:32px;height:32px;fill:none}
+ #gallery nav button[data-tab="fav"]{min-height:78px;font-size:1.45rem;color:#8c373a;background:#faeae7;border-color:#e4bbb6}
+ nav button[data-tab="fav"] .icon{fill:#ae4447;color:#ae4447}
+ nav button[data-tab="fav"] small{color:#8c373a;background:#f3d4d0}
+ #gallery nav button[aria-pressed=true]{color:white;background:#485239;border-color:#485239}
+ #gallery nav button[data-tab="fav"][aria-pressed=true]{color:white;background:#963d42;border-color:#963d42}
+ nav button[data-tab="fav"][aria-pressed=true] .icon{fill:white;color:white}
+ nav button[aria-pressed=true] small,nav button[data-tab="fav"][aria-pressed=true] small{background:#ffffff30;color:white}
+ .utility{gap:10px}
+ .utility .pill,.utility #slideshow{min-height:62px;font-size:1.17rem;line-height:1.25;border-radius:19px}
+ #batch,#backSections{min-height:64px;font-size:1.25rem}
+ #batch{padding-inline:6px}
+ .tile{display:grid;grid-template-columns:minmax(0,1fr)}
+ .tile .shot,.tile .circle{grid-area:1/1}
+ .tile .circle{
+  position:relative;inset:auto;place-self:end end;width:64px;height:64px;margin:0 6px -10px 0;
+  background:#181c19c9;border:2px solid #ffffffc9;box-shadow:0 2px 6px #0002
+ }
+ .tile .circle .icon,#vLove .icon{width:36px;height:36px;stroke-width:2}
+ .tile .quick{min-height:56px;font-size:1.1rem;margin-top:18px}
+ #grid{gap:19px}
+ #vLove{width:68px;height:68px;border:2px solid #ffffff87;background:#ffffff20}
+ #vLove[aria-pressed=true],.tile .love[aria-pressed=true]{background:#ab353e;border-color:white}
+ .vtop{gap:6px}
+}
+@media(max-width:360px){
+ nav button{gap:10px;padding-inline:12px}
+ .utility .pill,.utility #slideshow{font-size:1.1rem;gap:4px;padding-inline:2px}
+ .utility .pill .icon,.utility #slideshow .icon{width:21px;height:21px}
+ .vtop{gap:3px}
+}
+@media(max-width:330px){
+ .utility{flex-direction:column}.utility .pill,.utility #slideshow{width:100%}
+ #gallery nav button[data-tab="fav"]{font-size:1.375rem}
+}
+@media(orientation:landscape) and (pointer:coarse) and (min-width:550px) and (max-width:980px) and (max-height:540px){
+ nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav button,#gallery nav button[data-tab="fav"]{min-height:66px;font-size:1.3rem;gap:8px;padding:8px 12px}
+ .utility{width:100%}
+ .utility .pill,.utility #slideshow{flex:1}
+ .tools{padding-block:10px;gap:10px}
+ #vLove{width:60px;height:60px}
+}
 </style>
 </head>
 <body>
@@ -352,6 +410,7 @@ nav button[aria-pressed=true]{border-color:#acb399}
 <symbol id="next" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></symbol>
 <symbol id="mobile" viewBox="0 0 24 24"><rect x="5.5" y="1.5" width="13" height="21" rx="3"/><path d="M11 19.2h2"/></symbol>
 <symbol id="photo" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m4 20 6-6 2 2 5-6 5 5"/></symbol>
+<symbol id="place" viewBox="0 0 24 24"><path d="M20 10c0 5.3-8 12-8 12s-8-6.7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14"/></symbol>
 <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M5 16H3V3h12v2"/></symbol>
@@ -541,12 +600,20 @@ async function display(data,id){
  for(const [key,name] of [['all','Все фото'],...album.sections.map((s,i)=>[String(i),s]),['fav','Избранное']]){
   if(key!=='all'&&key!=='fav'&&!album.photos.some(p=>String(p.section)===key))continue;
   const btn=document.createElement('button');btn.dataset.tab=key;
-  if(key==='fav')btn.innerHTML=icon('heart');
+  btn.innerHTML=icon(key==='fav'?'heart':key==='all'?'photo':'place');
   btn.append(name);
   {
    const count=document.createElement('small');count.textContent=key==='all'?album.photos.length:key==='fav'?likes.size||'':album.photos.filter(p=>String(p.section)===key).length;btn.append(count)
   }
-  btn.onclick=()=>{selectTab(key);if(scrollY>$('header').offsetHeight) $('main').scrollIntoView()};nav.append(btn);
+  btn.onclick=()=>{
+   selectTab(key);
+   const mobile=matchMedia('(max-width:640px), (pointer:coarse) and (orientation:landscape) and (max-width:980px) and (max-height:540px)').matches;
+   if(mobile){
+    const menu=$('.tools').getBoundingClientRect();
+    const room=innerHeight-Math.min(210,innerHeight*.4);
+    if(menu.top<0||menu.bottom>room)window.scrollBy(0,menu.top+Math.max(0,menu.height-room));
+   }else if(scrollY>$('header').offsetHeight)$('main').scrollIntoView();
+  };nav.append(btn);
  }
  $('#cover').removeAttribute('src');$('#cover').style.objectPosition='';
  showCover();
