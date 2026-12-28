@@ -340,8 +340,23 @@ nav button[aria-pressed=true]{border-color:#acb399}
  .vbottom .format{min-height:48px;min-width:170px;font-size:1.05rem}
  .vtop .circle{height:46px;width:50px}
 }
-nav button:not([data-tab="fav"]) .icon{display:none}
+nav button:not([data-tab="fav"]) .icon,.mobileHelp{display:none}
+.desktopHelp{display:contents}
 @media(max-width:640px), (pointer:coarse) and (orientation:landscape) and (max-width:980px) and (max-height:540px){
+ .desktopHelp{display:none}
+ .mobileHelp{display:block}
+ #help{padding:21px 18px 18px;line-height:1.36}
+ #help h2{margin-bottom:16px}
+ #help p,#help ol,#help summary{font-size:1.125rem;color:#313429}
+ #help .pickHelp{padding:12px 14px;border-radius:14px;background:#faeae7;color:#652e31}
+ #help .pickHelp .icon{width:26px;height:26px;vertical-align:-6px;color:#a33942;stroke-width:2}
+ #help ol{padding:0;list-style:none;counter-reset:step}
+ #help li{position:relative;counter-increment:step;padding:0 0 0 42px;margin:17px 0}
+ #help li:before{content:counter(step);position:absolute;left:0;top:-2px;display:grid;place-items:center;width:32px;height:32px;background:var(--accent);border-radius:50%;font-weight:600;color:white}
+ #help li span{display:block;margin-top:6px}
+ #help .singleHelp{border-top:1px solid var(--line);padding-top:12px;margin-bottom:0}
+ #help summary{cursor:pointer;padding:14px 0;font-weight:600;color:var(--accent)}
+ #helpClose{min-height:60px;font-size:1.25rem}
  .tools{gap:14px;padding-block:16px 20px}
  nav{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%}
  nav button{
@@ -469,7 +484,26 @@ nav button:not([data-tab="fav"]) .icon{display:none}
 </dialog>
 <dialog class="box" id="help" aria-labelledby="helpTitle">
  <button class="circle dismiss" aria-label="Закрыть инструкцию"><svg class="icon"><use href="#close"/></svg></button>
- <h2 id="helpTitle">Как скачать фото</h2>
+ <h2 id="helpTitle"><span class="desktopHelp">Как скачать фото</span><span class="mobileHelp">Скачивание</span></h2>
+ <section class="mobileHelp">
+  <p class="pickHelp">Нажмите <svg class="icon" role="img" aria-label="сердечко"><use href="#heart"/></svg> на нужных фото. Они появятся в «Избранном».</p>
+  <ol>
+   <li>Откройте <b>«Избранное»</b> и нажмите <b>«Скачать избранное»</b>.</li>
+   <li>Выберите качество.
+    <span><b>«Оригинал»</b> — для печати.</span>
+    <span><b>«Для телефона»</b> — сжатые копии, которые занимают меньше места.</span>
+   </li>
+   <li>Нажмите <b>«Скачать через браузер»</b>.</li>
+   <li>Если браузер спросит, можно ли скачать несколько файлов, нажмите <b>«Разрешить»</b> или <b>«Да»</b>.</li>
+  </ol>
+  <p class="singleHelp"><b>Одно фото</b> можно скачать кнопкой «Скачать» под ним. После выбора качества загрузка начнётся сразу.</p>
+  <details>
+   <summary>Где найти фотографии?</summary>
+   <p>Проверьте папку «Загрузки». На iPhone откройте снимки в «Файлах», нажмите «Поделиться», затем «Сохранить в Фото».</p>
+   <p>Избранное хранится в этом браузере. Чтобы убрать снимок из подборки, нажмите на сердечко ещё раз.</p>
+  </details>
+ </section>
+ <div class="desktopHelp">
  <h3><svg class="icon"><use href="#save"/></svg>Один снимок</h3>
  <p>Нажмите «Скачать» под снимком. Для печати выберите «Оригинал», для переписки — «Для телефона».</p>
  <h3><svg class="icon"><use href="#heart"/></svg>Несколько снимков</h3>
@@ -477,6 +511,7 @@ nav button:not([data-tab="fav"]) .icon{display:none}
  <h3><svg class="icon"><use href="#mobile"/></svg>Где найти фотографии</h3>
  <p>В «Загрузках» или в выбранной папке. На iPhone откройте снимки в «Файлах», нажмите «Поделиться», затем «Сохранить в Фото».</p>
  <p class="note">Избранное хранится в этом браузере. Чтобы убрать фото, нажмите на сердечко ещё раз.</p>
+ </div>
  <button id="helpClose" class="pill primary">Понятно</button>
 </dialog>
 <dialog class="box" id="download" aria-labelledby="dlTitle">
